@@ -1,4 +1,4 @@
-import { join, normalize, resolve } from "node:path";
+import { join, normalize, resolve, sep } from "node:path";
 
 const PORT = Number(process.env.PORT || 3000);
 const PUBLIC_DIR = process.env.PUBLIC_DIR;
@@ -81,11 +81,17 @@ function safePublicPath(requestPath) {
   }
 
   const root = resolve(PUBLIC_DIR);
-  const cleanPath = decodeURIComponent(requestPath);
+  let cleanPath;
+  try {
+    cleanPath = decodeURIComponent(requestPath);
+  } catch {
+    return null;
+  }
+
   const relative = cleanPath === "/" ? "index.html" : cleanPath.replace(/^\/+/, "");
   const candidate = normalize(join(root, relative));
 
-  if (!candidate.startsWith(root)) {
+  if (candidate !== root && !candidate.startsWith(`${root}${sep}`)) {
     return null;
   }
 
@@ -130,13 +136,6 @@ const server = Bun.serve({
       });
     }
 
-    if (PUBLIC_DIR) {
-      const staticResponse = await tryServeStatic(pathname);
-      if (staticResponse) {
-        return staticResponse;
-      }
-    }
-
     if (request.method === "POST" && pathname === "/api/links") {
       let body;
       try {
@@ -164,6 +163,13 @@ const server = Bun.serve({
 
     if (request.method === "GET" && pathname === "/api/links") {
       return jsonResponse([...linksByCode.values()]);
+    }
+
+    if (request.method === "GET" && PUBLIC_DIR) {
+      const staticResponse = await tryServeStatic(pathname);
+      if (staticResponse) {
+        return staticResponse;
+      }
     }
 
     if (request.method === "GET" && /^\/[0-9A-Za-z]{6}$/.test(pathname)) {
