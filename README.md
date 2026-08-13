@@ -27,6 +27,7 @@ snip-demo/
 ├── backend/   (tracks branch: backend)
 ├── frontend/  (tracks branch: frontend)
 ├── cli/       (tracks branch: cli)
+├── bundle/    (tracks branch: bundle, generated release output)
 └── .gitmodules
 ```
 
@@ -63,6 +64,21 @@ npx ng serve
 ```bash
 cd cli
 node cli.js ls
+```
+
+## Build Generated Bundle Branch
+
+The `bundle` submodule is generated output (not hand-edited source). Build it from
+the `main` superproject with:
+
+```bash
+node scripts/build-bundle.mjs
+```
+
+Run with push to publish both the `bundle` branch commit and the `main` pointer bump:
+
+```bash
+node scripts/build-bundle.mjs --push
 ```
 
 ## Update Workflow (Submodule Pointer Bump)
