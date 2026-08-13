@@ -13,7 +13,7 @@ export interface SnipLink {
 @Injectable({ providedIn: 'root' })
 export class SnipApiService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = 'http://localhost:3000';
+  private readonly baseUrl = '';
 
   listLinks(): Observable<SnipLink[]> {
     return this.http.get<SnipLink[]>(`${this.baseUrl}/api/links`);
