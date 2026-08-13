@@ -3,91 +3,194 @@
 }
 
 .layout {
-  max-width: 900px;
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
   margin: 0 auto;
-  padding: 2rem 1rem 3rem;
+  padding: 5.5rem 1rem 4rem;
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
-.card {
-  background: #ffffff;
-  border: 1px solid #d9e0ea;
-  border-radius: 12px;
-  padding: 1rem;
+.top-glow {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 48vh;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(62vw 34vh at 50% 0%, rgba(255, 146, 120, 0.3) 0%, rgba(255, 121, 157, 0.18) 42%, rgba(10, 10, 14, 0) 78%),
+    radial-gradient(38vw 26vh at 70% 2%, rgba(255, 108, 64, 0.15) 0%, rgba(10, 10, 14, 0) 76%);
+  filter: blur(8px);
 }
 
-h1,
-h2 {
+.hero {
+  text-align: center;
+  padding: 0.5rem 0 0.25rem;
+}
+
+.headline {
   margin: 0;
-  color: #1f2937;
+  color: var(--snip-text);
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 700;
 }
 
 .subline {
-  margin: 0.5rem 0 1rem;
-  color: #4b5563;
+  margin: 0.9rem auto 1.5rem;
+  max-width: 680px;
+  color: var(--snip-muted);
+  font-size: clamp(0.98rem, 1.6vw, 1.1rem);
 }
 
-.row {
+.chat-form {
+  margin: 0 auto;
+  width: min(920px, 100%);
   display: flex;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--snip-border-strong);
+  background: var(--snip-surface-soft);
+  box-shadow: var(--snip-shadow-soft);
 }
 
-input {
+.chat-input {
   flex: 1;
   min-width: 0;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 0.6rem 0.75rem;
-}
-
-button {
   border: 0;
-  border-radius: 8px;
-  background: #0f766e;
-  color: #ffffff;
-  padding: 0.6rem 1rem;
+  outline: none;
+  background: transparent;
+  color: var(--snip-text);
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+}
+
+.chat-input::placeholder {
+  color: var(--snip-muted-strong);
+}
+
+.chat-action {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--snip-accent-gradient);
+  color: #190f0f;
+  padding: 0.8rem 1.25rem;
   font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease;
 }
 
-button:disabled {
-  opacity: 0.65;
+.chat-action:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
 }
 
-.ok {
-  margin: 0.9rem 0 0;
-  color: #0f766e;
+.chat-action:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
-.err {
-  margin: 0.9rem 0 0;
-  color: #b91c1c;
+.notice {
+  margin: 0.85rem auto 0;
+  width: min(920px, 100%);
+  border-radius: var(--snip-radius-sm);
+  border: 1px solid var(--snip-border);
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  font-size: 0.94rem;
+  background: var(--snip-surface);
+}
+
+.notice.ok {
+  border-color: rgba(250, 149, 121, 0.42);
+  color: #ffd7cc;
+}
+
+.notice.err {
+  border-color: rgba(255, 110, 110, 0.48);
+  color: #ffadad;
+}
+
+.card {
+  background: var(--snip-surface);
+  border: 1px solid var(--snip-border);
+  border-radius: var(--snip-radius-lg);
+  padding: 1rem;
+  box-shadow: var(--snip-shadow-soft);
+}
+
+.links-card h2 {
+  margin: 0;
+  color: var(--snip-text);
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
 }
 
 .empty {
   margin: 0.75rem 0 0;
-  color: #4b5563;
+  color: var(--snip-muted);
+}
+
+.table-wrap {
+  margin-top: 0.7rem;
+  overflow-x: auto;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 0.75rem;
+  min-width: 620px;
 }
 
 th,
 td {
   text-align: left;
-  padding: 0.6rem 0.4rem;
-  border-bottom: 1px solid #e2e8f0;
+  padding: 0.75rem 0.45rem;
+  border-bottom: 1px solid var(--snip-border);
+  color: var(--snip-text);
+}
+
+th {
+  color: var(--snip-muted);
+  font-size: 0.79rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 a {
-  color: #0369a1;
+  color: var(--snip-link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.url-col a {
+  color: var(--snip-muted-strong);
 }
 
 @media (max-width: 640px) {
-  .row {
+  .layout {
+    padding-top: 4.5rem;
+  }
+
+  .chat-form {
     flex-direction: column;
+    border-radius: var(--snip-radius-lg);
+    align-items: stretch;
+    padding: 0.7rem;
+  }
+
+  .chat-action {
+    width: 100%;
+    border-radius: 12px;
   }
 }
